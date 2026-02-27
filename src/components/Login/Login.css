@@ -1,0 +1,507 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  background: #0a0a0f;
+}
+
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    circle at 70% 30%,
+    #2a235a 0%,
+    #0d0b1a 50%,
+    #03010a 100%
+  );
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-container::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at 30% 50%,
+    rgba(100, 80, 220, 0.15) 0%,
+    transparent 50%
+  );
+  animation: pulse 8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.login-card {
+  background: rgba(18, 18, 24, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 40px;
+  padding: 50px 48px;
+  width: 100%;
+  max-width: 460px;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+  animation: fadeIn 0.6s ease-out;
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Decorative icon/image section */
+.login-decoration {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.icon-wrapper {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #6c5ce7, #a463f5);
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 15px 30px -8px rgba(108, 92, 231, 0.5);
+  position: relative;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.icon-wrapper svg {
+  width: 40px;
+  height: 40px;
+  color: white;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+/* Alternative: Image version (uncomment to use) */
+/*
+.icon-wrapper img {
+  width: 45px;
+  height: 45px;
+  filter: brightness(0) invert(1);
+}
+
+.icon-wrapper.image {
+  background: transparent;
+  box-shadow: none;
+}
+*/
+
+/* Dual decoration option */
+.decoration-dots {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.decoration-dots::before,
+.decoration-dots::after {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(108, 92, 231, 0.2) 0%,
+    transparent 70%
+  );
+  animation: rotate 20s linear infinite;
+}
+
+.decoration-dots::before {
+  top: -50px;
+  left: -50px;
+}
+
+.decoration-dots::after {
+  bottom: -50px;
+  right: -50px;
+  width: 200px;
+  height: 200px;
+  animation-delay: -5s;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Brand icon at top corner */
+.brand-icon {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #8f8fa3;
+  font-size: 14px;
+  font-weight: 500;
+  z-index: 2;
+}
+
+.brand-icon svg {
+  width: 24px;
+  height: 24px;
+  color: #6c5ce7;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.login-header h1 {
+  font-size: 32px;
+  color: #fff;
+  font-weight: 600;
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+
+.login-header p {
+  color: #8f8fa3;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+/* Feature icons for form fields (optional) */
+.input-icon-wrapper {
+  position: relative;
+}
+
+.input-icon-wrapper svg {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: #4a4a60;
+  transition: color 0.2s ease;
+}
+
+.input-icon-wrapper input {
+  padding-left: 48px;
+}
+
+.input-icon-wrapper input:focus + svg {
+  color: #6c5ce7;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #b4b4d2;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-group input {
+  padding: 16px 20px;
+  background: #12121a;
+  border: 1.5px solid #252535;
+  border-radius: 16px;
+  font-size: 15px;
+  transition: all 0.2s ease;
+  outline: none;
+  color: #fff;
+}
+
+.form-group input::placeholder {
+  color: #3a3a4a;
+}
+
+.form-group input:hover {
+  border-color: #3f3f5a;
+  background: #15151f;
+}
+
+.form-group input:focus {
+  border-color: #6c5ce7;
+  background: #1a1a26;
+  box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.2);
+}
+
+.form-group input.error {
+  border-color: #ff6b6b;
+  background: #1f151f;
+}
+
+.form-group input.error:focus {
+  box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.2);
+}
+
+.error-message {
+  color: #ff8a8a;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #9f9fb5;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.checkbox-label:hover {
+  color: #fff;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: #6c5ce7;
+  border-radius: 4px;
+}
+
+.forgot-password {
+  color: #9f9fb5;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+  font-size: 14px;
+}
+
+.forgot-password:hover {
+  color: #6c5ce7;
+}
+
+.login-button {
+  background: #6c5ce7;
+  color: white;
+  border: none;
+  border-radius: 16px;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 12px;
+  letter-spacing: 0.3px;
+}
+
+.login-button:hover:not(:disabled) {
+  background: #7d6df2;
+  transform: translateY(-2px);
+  box-shadow: 0 15px 25px -8px rgba(108, 92, 231, 0.4);
+}
+
+.login-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.signup-prompt {
+  text-align: center;
+  font-size: 14px;
+  color: #8f8fa3;
+  margin-top: 24px;
+}
+
+.signup-prompt a {
+  color: #b4b4ff;
+  text-decoration: none;
+  font-weight: 600;
+  margin-left: 4px;
+  transition: color 0.2s ease;
+}
+
+.signup-prompt a:hover {
+  color: #6c5ce7;
+}
+
+.social-login {
+  margin-top: 36px;
+}
+
+.divider {
+  text-align: center;
+  font-size: 12px;
+  color: #4a4a60;
+  position: relative;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 42%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #3a3a50, transparent);
+}
+
+.divider::before {
+  left: 0;
+}
+
+.divider::after {
+  right: 0;
+}
+
+.social-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.social-button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  background: #12121a;
+  border: 1.5px solid #252535;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #d1d1e6;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.social-button:hover {
+  background: #1a1a26;
+  border-color: #3f3f5a;
+  transform: translateY(-2px);
+}
+
+.social-button.google:hover {
+  color: #ff8a8a;
+  border-color: #ff6b6b;
+}
+
+.social-button.github:hover {
+  color: #fff;
+  border-color: #fff;
+}
+
+/* Desktop-specific styles */
+@media (min-width: 1200px) {
+  .login-card {
+    max-width: 500px;
+    padding: 56px 52px;
+  }
+
+  .login-header h1 {
+    font-size: 36px;
+  }
+
+  .login-header p {
+    font-size: 16px;
+  }
+
+  .form-group label {
+    font-size: 12px;
+  }
+
+  .form-group input {
+    padding: 18px 22px;
+    font-size: 16px;
+  }
+
+  .login-button {
+    padding: 18px;
+    font-size: 17px;
+  }
+
+  .social-button {
+    padding: 16px;
+    font-size: 15px;
+  }
+
+  .icon-wrapper {
+    width: 90px;
+    height: 90px;
+  }
+
+  .icon-wrapper svg {
+    width: 45px;
+    height: 45px;
+  }
+}
+
+/* Smooth hover effects */
+.login-button,
+.social-button,
+.forgot-password,
+.signup-prompt a {
+  transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+}
